@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+:root { --s50:18 15 10; --s100:28 24 16; --s200:44 38 27; --s300:70 62 47; --s400:107 97 80; --s500:128 117 95; --s600:168 157 134; --s700:207 197 174; --s800:232 224 205; --s900:255 253 248; --s950:248 244 234; --c50:61 44 6; --c100:83 60 8; --c200:107 77 10; --c300:107 77 10; --c400:125 90 12; --c500:143 104 15; --c600:168 125 26; --c700:205 169 79; --c800:226 204 146; --c900:239 226 189; --c950:247 238 214; color-scheme: light; }
+:root.dark { --s50:255 253 247; --s100:247 241 227; --s200:235 227 209; --s300:211 201 179; --s400:173 163 142; --s500:141 131 111; --s600:107 99 83; --s700:70 63 49; --s800:50 45 34; --s900:23 20 15; --s950:11 10 7; --c50:253 246 224; --c100:248 235 196; --c200:241 220 156; --c300:235 207 126; --c400:227 192 99; --c500:212 172 72; --c600:184 143 47; --c700:138 106 34; --c800:92 71 24; --c900:56 44 17; --c950:34 27 11; color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-slate-950 text-slate-200 font-sans antialiased; }
+[dir='rtl'] * { letter-spacing: 0 !important; }
+:focus-visible { outline: 2px solid rgb(var(--c500)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

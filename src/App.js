@@ -51,57 +51,39 @@ function AboutPage({ t, lang }) {
 
   return (
     <motion.section variants={pageVariants} initial="initial" animate="animate" exit="exit" className="space-y-8 pt-2">
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-        <motion.div 
-          whileHover={{ scale: 1.04, rotate: 1 }}
-          transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          className="relative group shrink-0"
-        >
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full blur opacity-50 group-hover:opacity-80 transition duration-300"></div>
-          <img 
-            src="/profile.jpg" 
-            alt={p.name} 
-            className="relative w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-2 border-slate-800 shadow-2xl"
-          />
-        </motion.div>
-
-        <div className="space-y-4 text-center md:text-left rtl:md:text-right">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 text-xs font-mono">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            {p.title}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-50">
-            {p.name}
-          </h1>
-
-          <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-            {p.bio}
-          </p>
-
-          <div className="flex flex-wrap justify-center md:justify-start rtl:md:justify-start items-center gap-4 text-xs font-mono text-slate-400 pt-1">
-            <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-cyan-400" /> {p.location}</span>
-            <span className="flex items-center gap-1.5"><User className="w-4 h-4 text-cyan-400" /> {p.age}</span>
-          </div>
-
-          <div className="pt-3 flex flex-wrap justify-center md:justify-start rtl:md:justify-start items-center gap-3">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link to="/story" className="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold transition-colors shadow-lg shadow-cyan-500/20 text-sm inline-flex items-center gap-2">
+      <div className="rounded-3xl bg-slate-900 border border-slate-800 shadow-sm overflow-hidden">
+        <div className="flex flex-col-reverse md:flex-row items-center gap-8 p-6 sm:p-10">
+          <div className="flex-1 space-y-5 text-center md:text-start">
+            <p className="text-sm font-semibold text-cyan-400">{p.title}</p>
+            <h1 className="text-4xl sm:text-5xl font-bold leading-tight text-slate-100">{p.name}</h1>
+            <p className="text-base text-slate-300 max-w-xl leading-loose">{p.bio}</p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400">
+              <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-cyan-400" /> {p.location}</span>
+              <span className="flex items-center gap-1.5"><User className="w-4 h-4 text-cyan-400" /> {p.age}</span>
+            </div>
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+              <Link to="/story" className="px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold hover:opacity-90 inline-flex items-center gap-2">
                 <Flame className="w-4 h-4" /> {p.readJourney}
               </Link>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <a 
-                href={cvPath} 
-                download={cvFileName}
-                className="px-5 py-2.5 rounded-lg bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 hover:bg-slate-800 text-cyan-400 font-medium transition-colors text-sm inline-flex items-center gap-2 shadow-sm"
-              >
-                <Download className="w-4 h-4 animate-bounce" /> {p.downloadCV}
+              <a href={cvPath} download={cvFileName} className="px-6 py-3 rounded-xl border border-slate-700 text-slate-100 font-semibold hover:border-cyan-500 inline-flex items-center gap-2">
+                <Download className="w-4 h-4" /> {p.downloadCV}
               </a>
-            </motion.div>
+            </div>
           </div>
+          <img src="/profile.jpg" alt={p.name} className="w-48 h-56 md:w-72 md:h-80 shrink-0 rounded-3xl object-cover object-top ring-8 ring-cyan-950" />
         </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-slate-800 divide-y sm:divide-y-0 sm:divide-x rtl:divide-x-reverse divide-slate-800 text-center">
+          {[
+            [p.cgpa, lang === 'ar' ? 'المعدل التراكمي' : 'Cumulative GPA'],
+            [t.certificatesData.items.length, lang === 'ar' ? 'شهادات تدريبية' : 'Certificates'],
+            [t.projectsData.items.length, lang === 'ar' ? 'مشاريع تقنية' : 'Technical projects'],
+          ].map(([v, label]) => (
+            <div key={label} className="p-5 flex flex-col-reverse gap-1">
+              <dt className="text-sm text-slate-400">{label}</dt>
+              <dd className="text-2xl font-bold text-cyan-400">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* Education */}
@@ -111,7 +93,7 @@ function AboutPage({ t, lang }) {
           <h2 className="text-xl font-bold text-slate-100">{p.education}</h2>
         </div>
 
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm space-y-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <h3 className="font-bold text-slate-100 text-base">{p.degree}</h3>
             <span className="text-xs font-mono text-cyan-400 bg-cyan-950/80 border border-cyan-800/50 px-2.5 py-1 rounded-md w-fit">
@@ -152,7 +134,7 @@ function AboutPage({ t, lang }) {
               <span className={`absolute -start-[1.72rem] top-5 w-3 h-3 rounded-full border-2 ${
                 job.current ? 'bg-cyan-400 border-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.8)]' : 'bg-slate-700 border-slate-600'
               }`} />
-              <div className="p-6 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-3">
+              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <Building2 className="w-5 h-5 text-cyan-400 shrink-0" />
@@ -505,7 +487,7 @@ function ContactPage({ t, lang }) {
 
           {/* Email */}
           {p.email && (
-            <a href={gmailWebUrl} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
+            <a href={gmailWebUrl} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Mail className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <div className="flex flex-col truncate">
                 <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
@@ -516,7 +498,7 @@ function ContactPage({ t, lang }) {
 
           {/* LinkedIn */}
           {p.linkedin && (
-            <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
+            <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Linkedin className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm">{ct.linkedin || 'LinkedIn'}</span>
             </a>
@@ -524,7 +506,7 @@ function ContactPage({ t, lang }) {
 
           {/* GitHub */}
           {p.github && (
-            <a href={p.github} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Github className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm">{ct.github || 'GitHub'}</span>
             </a>
@@ -532,7 +514,7 @@ function ContactPage({ t, lang }) {
 
           {/* Facebook */}
           {p.facebook && (
-            <a href={p.facebook} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
+            <a href={p.facebook} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Facebook className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm">{ct.facebook || 'Facebook'}</span>
             </a>
@@ -540,7 +522,7 @@ function ContactPage({ t, lang }) {
 
           {/* Instagram */}
           {p.instagram && (
-            <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
+            <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Instagram className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm">{ct.instagram || 'Instagram'}</span>
             </a>
@@ -548,7 +530,7 @@ function ContactPage({ t, lang }) {
 
           {/* Twitter / X */}
           {p.twitter && (
-            <a href={p.twitter} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group font-sans">
+            <a href={p.twitter} target="_blank" rel="noopener noreferrer" className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:border-cyan-500/50 transition-colors flex items-center gap-3 group font-sans">
               <Twitter className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm">{ct.twitter || 'Twitter'}</span>
             </a>
@@ -574,7 +556,7 @@ function NotFoundPage({ t }) {
         <Terminal className="w-10 h-10 text-cyan-400" />
       </div>
       <div className="space-y-2">
-        <h1 className="text-6xl font-extrabold tracking-tight text-cyan-400 drop-shadow-[0_0_20px_rgba(34,211,238,0.5)]">
+        <h1 className="text-6xl font-extrabold tracking-tight text-cyan-400">
           {nf.code}
         </h1>
         <h2 className="text-xl font-bold text-slate-100">{nf.title}</h2>
@@ -653,19 +635,19 @@ function App() {
       <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           
           {/* Prominent Corner Logo & Brand Name */}
           <Link to="/" className="flex items-center gap-3 font-mono group py-1 shrink-0">
-            <div className="relative flex items-center justify-center p-1.5 rounded-xl bg-slate-900/80 border border-cyan-500/30 group-hover:border-cyan-400 transition-all duration-300 shadow-md shadow-cyan-500/10">
+            <div className="relative flex items-center justify-center p-1 rounded-xl bg-[#17140f]">
               <img 
                 src="/logo.png" 
                 alt="Logo" 
-                className="w-9 h-9 sm:w-11 sm:h-11 object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]" 
+                className="w-9 h-9 sm:w-11 sm:h-11 object-contain group-hover:scale-105 transition-transform duration-300" 
               />
             </div>
-            <span className="text-lg sm:text-xl font-bold tracking-wider text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.7)] group-hover:drop-shadow-[0_0_20px_rgba(34,211,238,1)] transition-all duration-300">
-              Saad Shurrab<span className="text-blue-500 font-extrabold animate-pulse">.dev</span>
+            <span className="text-lg sm:text-xl font-bold text-slate-100 transition-all duration-300">
+              Saad Shurrab<span className="text-blue-500 font-extrabold">.dev</span>
             </span>
           </Link>
 
@@ -693,6 +675,17 @@ function App() {
                 );
               })}
             </nav>
+
+            <button
+              onClick={() => {
+                const dark = document.documentElement.classList.toggle('dark');
+                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+              }}
+              className="p-2 rounded-md border border-slate-800 text-sm leading-none shrink-0"
+              aria-label={lang === 'ar' ? 'تبديل المظهر' : 'Toggle theme'}
+            >
+              ◐
+            </button>
 
             <button
               onClick={toggleLanguage}
@@ -723,7 +716,7 @@ function App() {
               transition={{ duration: 0.2 }}
               className="md:hidden overflow-hidden border-t border-slate-800/80 bg-slate-950/95"
             >
-              <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-1">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-1">
                 {navLinks.map((link) => {
                   const isActive = location.pathname === link.path;
                   return (
@@ -746,7 +739,7 @@ function App() {
         </AnimatePresence>
       </header>
 
-      <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 relative z-10 my-auto">
+      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 relative z-10 my-auto">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<AboutPage t={t} lang={lang} />} />
