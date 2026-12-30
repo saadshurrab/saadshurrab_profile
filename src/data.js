@@ -19,7 +19,7 @@ export const content = {
       whatsapp: "+970593612651",
       company: "Pure Vision Optical Supplies Co.",
       role: "Office Assistant & Logistics Representative",
-      companyPeriod: "December 2025 – Present",
+      companyPeriod: "December 2025 – September 2026",
       university: "Al-Aqsa University",
       degree: "B.Sc. Computer Science (In Progress)",
       cgpa: "86.40%",

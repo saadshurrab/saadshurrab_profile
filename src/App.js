@@ -761,7 +761,7 @@ function App() {
       </main>
 
       <footer className="border-t border-slate-800/60 py-6 text-center text-xs font-mono text-slate-500 relative z-10">
-        © {new Date().getFullYear()} {t.personalData.name}. جميع الحقوق محفوظة.
+        © {new Date().getFullYear()} {t.personalData.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
       </footer>
       <Kayo lang={lang} />
     </div>
