@@ -3,7 +3,7 @@ const about = require('./about.json');
 
 const KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-const ORIGIN = process.env.ALLOWED_ORIGIN || 'https://saadshurrab-profile.onrender.com';
+const ORIGIN = process.env.ALLOWED_ORIGIN || '[https://saadshurrab-profile.onrender.com](https://saadshurrab-profile.onrender.com)';
 
 const SYS = `You are Kayo (كايو), the assistant on Saad Shurrab's portfolio website.
 Reply in the visitor's language; in Arabic use a friendly, clear Palestinian dialect.
@@ -62,7 +62,7 @@ http.createServer((req, res) => {
 
       if (!contents.length) return send(400, { error: 'empty_messages' });
 
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      const r = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){MODEL}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents }),
@@ -82,6 +82,3 @@ http.createServer((req, res) => {
     }
   });
 }).listen(process.env.PORT || 3001);
-```[cite: 5, 7]
-
-بعد ما تستبدله وتعيد تشغيل `kayo-server` على Render، ابعث `hi` من الموقع، وإذا رجع `404` رح يبيّن في `Network → Response` شو الـ `method` والـ `url` اللي وصلوا فعلاً[cite: 7, 10].
