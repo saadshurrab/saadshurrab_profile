@@ -1,56 +1,119 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const API = process.env.REACT_APP_KAYO_URL;
+const RAW_URL =
+  process.env.REACT_APP_KAYO_URL || 'https://kayo-server.onrender.com';
 
-export default function Kayo({ lang }) {
-  const ar = lang === 'ar';
+function normalizeBaseUrl(raw) {
+  const match = String(raw || '').match(/https?:\/\/[^\s)\]]+/i);
+  const base = (match ? match[0] : 'https://kayo-server.onrender.com').replace(
+    /\/+$/,
+    ''
+  );
+  return base.endsWith('/chat') ? base.slice(0, -5) : base;
+}
+
+const KAYO_BASE_URL = normalizeBaseUrl(RAW_URL);
+
+const INITIAL_MESSAGES = [
+  {
+    role: 'model',
+    text: "Hi! I'm Kayo. Ask me about Saad, his projects and skills 👋",
+  },
+];
+
+export default function Kayo() {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState([]);
-  const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
-  const end = useRef(null);
+  const [input, setInput] = useState('');
+  const [messages, setMessages] = useState(INITIAL_MESSAGES);
+  const [loading, setLoading] = useState(false);
+  const bottomRef = useRef(null);
 
-  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [msgs, open]);
-  if (!API) return null;
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading, open]);
 
-  async function send(e) {
+  async function handleSend(e) {
     e.preventDefault();
-    const q = text.trim();
-    if (!q || busy) return;
-    const next = [...msgs, { role: 'user', text: q }];
-    setMsgs(next); setText(''); setBusy(true);
+    const text = input.trim();
+    if (!text || loading) return;
+
+    const nextMessages = [...messages, { role: 'user', text }];
+    setMessages(nextMessages);
+    setInput('');
+    setLoading(true);
+
     try {
-      const r = await fetch(`${API}/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: next }) });
-      if (!r.ok) throw new Error(r.status);
-      const j = await r.json();
-      setMsgs([...next, { role: 'model', text: j.text }]);
-    } catch {
-      setMsgs(msgs); setText(q);
-      alert(ar ? 'كايو مش متاح حالياً، جرّب بعد شوي.' : 'Kayo is unavailable, try again shortly.');
+      const res = await fetch(`${KAYO_BASE_URL}/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.text) {
+        const reason =
+          data.detail || data.error || `HTTP ${res.status} empty response`;
+        throw new Error(reason);
+      }
+
+      setMessages((prev) => [...prev, { role: 'model', text: data.text }]);
+    } catch (err) {
+      const msg = err?.message || 'Unknown error';
+      window.alert(`Kayo is unavailable (${msg}). Try again shortly.`);
+    } finally {
+      setLoading(false);
     }
-    setBusy(false);
   }
 
   return (
-    <div dir={ar ? 'rtl' : 'ltr'} className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
+    <div className="kayo-widget">
       {open && (
-        <div className="w-[min(22rem,calc(100vw-2rem))] h-[min(28rem,70vh)] flex flex-col rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-cyan-500/20">
-          <div className="px-4 py-3 border-b border-slate-800 font-mono font-bold text-cyan-400">{ar ? 'كايو AI' : 'Kayo AI'}</div>
-          <div className="flex-1 overflow-y-auto p-3 space-y-2 text-sm">
-            <p className="bg-slate-800 rounded-xl p-2">{ar ? 'أهلاً! أنا كايو، اسألني عن سعد ومشاريعه ومهاراته 👋' : "Hi! I'm Kayo. Ask me about Saad, his projects and skills 👋"}</p>
-            {msgs.map((m, i) => (
-              <p key={i} dir="auto" className={`rounded-xl p-2 whitespace-pre-wrap break-words ${m.role === 'user' ? 'bg-cyan-500 text-slate-950 ms-8' : 'bg-slate-800 me-8'}`}>{m.text}</p>
-            ))}
-            {busy && <p className="text-slate-400">...</p>}
-            <div ref={end} />
+        <div className="kayo-panel" role="dialog" aria-label="Kayo AI">
+          <div className="kayo-header">
+            <span>Kayo AI</span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close Kayo AI"
+            >
+              ✕
+            </button>
           </div>
-          <form onSubmit={send} className="flex gap-2 p-3 border-t border-slate-800">
-            <input value={text} onChange={e => setText(e.target.value)} maxLength={1000} dir="auto" placeholder={ar ? 'اكتب سؤالك...' : 'Type a question...'} className="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 text-base focus:border-cyan-500 outline-none" />
-            <button disabled={busy} className="rounded-lg bg-cyan-500 text-slate-950 px-3 font-bold disabled:opacity-50">{ar ? 'إرسال' : 'Send'}</button>
+
+          <div className="kayo-messages">
+            {messages.map((m, idx) => (
+              <div key={idx} className={`kayo-msg kayo-msg--${m.role}`}>
+                {m.text}
+              </div>
+            ))}
+            {loading && <div className="kayo-msg kayo-msg--model">...</div>}
+            <div ref={bottomRef} />
+          </div>
+
+          <form className="kayo-form" onSubmit={handleSend}>
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type a question..."
+              disabled={loading}
+            />
+            <button type="submit" disabled={loading || !input.trim()}>
+              Send
+            </button>
           </form>
         </div>
       )}
-      <button onClick={() => setOpen(!open)} aria-label="Kayo AI" className="h-14 w-14 rounded-full bg-cyan-500 text-slate-950 text-2xl font-bold shadow-lg shadow-cyan-500/40">{open ? '×' : '🤖'}</button>
+
+      <button
+        type="button"
+        className="kayo-toggle"
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Toggle Kayo AI"
+      >
+        {open ? '✕' : 'Kayo'}
+      </button>
     </div>
   );
 }
