@@ -34,6 +34,7 @@ import {
   User
 } from 'lucide-react';
 import { content } from './data';
+import Kayo from './Kayo';
 
 const pageVariants = {
   initial: { opacity: 0, y: 15, scale: 0.99 },
@@ -762,6 +763,7 @@ function App() {
       <footer className="border-t border-slate-800/60 py-6 text-center text-xs font-mono text-slate-500 relative z-10">
         © {new Date().getFullYear()} {t.personalData.name}. جميع الحقوق محفوظة.
       </footer>
+      <Kayo lang={lang} />
     </div>
   );
 }
