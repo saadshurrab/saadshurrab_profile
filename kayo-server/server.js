@@ -2,8 +2,8 @@ const http = require('http');
 const about = require('./about.json');
 
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-const ORIGIN = process.env.ALLOWED_ORIGIN || '[https://saadshurrab-profile.onrender.com](https://saadshurrab-profile.onrender.com)';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const ORIGIN = process.env.ALLOWED_ORIGIN || 'https://saadshurrab-profile.onrender.com';
 
 const SYS = `You are Kayo (كايو), the assistant on Saad Shurrab's portfolio website.
 Reply in the visitor's language; in Arabic use a friendly, clear Palestinian dialect.
@@ -24,25 +24,32 @@ function limited(ip) {
 }
 
 http.createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', ORIGIN);
+  const reqOrigin = req.headers.origin;
+  const allowOrigin = reqOrigin === ORIGIN ? reqOrigin : ORIGIN;
+
+  res.setHeader('Access-Control-Allow-Origin', allowOrigin);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
 
   const send = (code, obj) => {
-    res.writeHead(code, { 'Content-Type': 'application/json' });
+    res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(obj));
   };
 
-  console.log('REQ:', req.method, req.url);
+  const path = (req.url || '/').split('?')[0];
+  console.log('REQ:', req.method, path);
 
   if (req.method === 'OPTIONS') return send(204, {});
-  if (req.method === 'GET' && req.url === '/') return send(200, { ok: true });
-  if (req.method !== 'POST' || req.url !== '/chat') {
-    return send(404, { error: 'bad_route', method: req.method, url: req.url });
+  if (req.method === 'GET' && (path === '/' || path === '/health')) {
+    return send(200, { ok: true, hasKey: Boolean(KEY), model: MODEL });
+  }
+  if (req.method !== 'POST' || path !== '/chat') {
+    return send(404, { error: 'bad_route', method: req.method, path });
   }
   if (!KEY) return send(500, { error: 'missing_key' });
 
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   if (limited(ip)) return send(429, { error: 'limit' });
 
   let body = '';
@@ -62,23 +69,37 @@ http.createServer((req, res) => {
 
       if (!contents.length) return send(400, { error: 'empty_messages' });
 
-      const r = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){MODEL}:generateContent`, {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`;
+      const r = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents }),
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': KEY,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYS }] },
+          contents,
+        }),
         signal: AbortSignal.timeout(30000),
       });
 
-      const j = await r.json();
-      const text = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('');
+      const j = await r.json().catch(() => ({}));
+      const text = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+
       if (!r.ok || !text) {
-        console.error('Gemini error:', r.status, j.error?.message || 'empty');
-        return send(502, { error: 'ai' });
+        const reason = j.error?.message || 'empty_response';
+        console.error('Gemini error:', r.status, reason);
+        return send(502, {
+          error: 'ai',
+          status: r.status,
+          detail: reason.slice(0, 180),
+        });
       }
-      send(200, { text });
+
+      return send(200, { text });
     } catch (e) {
       console.error('Server error:', e.message);
-      send(500, { error: 'server' });
+      return send(500, { error: 'server', detail: String(e.message || '').slice(0, 180) });
     }
   });
 }).listen(process.env.PORT || 3001);
