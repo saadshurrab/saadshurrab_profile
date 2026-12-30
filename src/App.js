@@ -131,7 +131,7 @@ function AboutPage({ t, lang }) {
               </span>
             </div>
             <p className="text-xs font-mono text-slate-400">
-              {p.preUniversityEducation.stream} â€” {p.preUniversityEducation.percentage}
+              {p.preUniversityEducation.stream} — {p.preUniversityEducation.percentage}
             </p>
           </div>
         )}
@@ -276,11 +276,11 @@ function CertificatesPage({ t, lang }) {
               )}
 
               <div className="space-y-1 text-xs font-mono text-slate-300">
-                <p><strong className="text-slate-200">{lang === 'ar' ? 'ط§ظ„ط¬ظ‡ط© ط§ظ„ظ…طµط¯ط±ط©:' : 'Issuer:'}</strong> {cert.issuer}</p>
-                {cert.accreditation && <p className="text-cyan-400/90"><strong className="text-slate-200">{lang === 'ar' ? 'ط§ظ„ط§ط¹طھظ…ط§ط¯:' : 'Accreditation:'}</strong> {cert.accreditation}</p>}
-                {cert.type && <p><strong className="text-slate-200">{lang === 'ar' ? 'ظ†ظˆط¹ ط§ظ„طھط¯ط±ظٹط¨:' : 'Type:'}</strong> {cert.type}</p>}
-                {cert.duration && <p><strong className="text-slate-200">{lang === 'ar' ? 'ط§ظ„ظ…ط¯ط©:' : 'Duration:'}</strong> {cert.duration}</p>}
-                {cert.trainer && <p><strong className="text-slate-200">{lang === 'ar' ? 'ط§ظ„ظ…ط¯ط±ط¨:' : 'Trainer:'}</strong> {cert.trainer}</p>}
+                <p><strong className="text-slate-200">{lang === 'ar' ? 'الجهة المصدرة:' : 'Issuer:'}</strong> {cert.issuer}</p>
+                {cert.accreditation && <p className="text-cyan-400/90"><strong className="text-slate-200">{lang === 'ar' ? 'الاعتماد:' : 'Accreditation:'}</strong> {cert.accreditation}</p>}
+                {cert.type && <p><strong className="text-slate-200">{lang === 'ar' ? 'نوع التدريب:' : 'Type:'}</strong> {cert.type}</p>}
+                {cert.duration && <p><strong className="text-slate-200">{lang === 'ar' ? 'المدة:' : 'Duration:'}</strong> {cert.duration}</p>}
+                {cert.trainer && <p><strong className="text-slate-200">{lang === 'ar' ? 'المدرب:' : 'Trainer:'}</strong> {cert.trainer}</p>}
               </div>
 
               <p className="text-xs text-slate-300 leading-relaxed pt-1">{cert.description}</p>
@@ -486,7 +486,7 @@ function ContactPage({ t, lang }) {
             <a href={`tel:${rawPhone}`} className="p-5 rounded-lg bg-slate-900/60 border border-cyan-500/30 hover:border-cyan-400 transition-colors flex items-center gap-3 group">
               <Phone className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <div className="flex flex-col">
-                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'ط§ظ„ط§طھطµط§ظ„ ط§ظ„ظ…ط¨ط§ط´ط±' : 'Direct Call'}</span>
+                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'الاتصال المباشر' : 'Direct Call'}</span>
                 <span className="text-slate-200 group-hover:text-cyan-400 font-bold text-sm" dir="ltr">{p.phone}</span>
               </div>
             </a>
@@ -497,7 +497,7 @@ function ContactPage({ t, lang }) {
             <a href={`https://wa.me/${cleanWhatsappPhone}`} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-emerald-500/30 hover:border-emerald-400 transition-colors flex items-center gap-3 group">
               <MessageCircle className="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
               <div className="flex flex-col">
-                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'ظ…ط­ط§ط¯ط«ط© ط§ظ„ظˆط§طھط³ط§ط¨' : 'WhatsApp'}</span>
+                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'محادثة الواتساب' : 'WhatsApp'}</span>
                 <span className="text-slate-200 group-hover:text-emerald-400 font-bold text-sm" dir="ltr">{p.phone}</span>
               </div>
             </a>
@@ -508,7 +508,7 @@ function ContactPage({ t, lang }) {
             <a href={gmailWebUrl} target="_blank" rel="noopener noreferrer" className="p-5 rounded-lg bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-colors flex items-center gap-3 group">
               <Mail className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
               <div className="flex flex-col truncate">
-                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ' : 'Email'}</span>
+                <span className="text-xs text-slate-400 font-sans">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
                 <span className="text-slate-300 group-hover:text-cyan-400 transition-colors text-xs sm:text-sm truncate">{p.email}</span>
               </div>
             </a>
@@ -635,7 +635,7 @@ function App() {
       }
       metaDesc.setAttribute('content', pageMeta.description);
     } else {
-      document.title = `404 â€” ${t.meta.titleSuffix}`;
+      document.title = `404 — ${t.meta.titleSuffix}`;
     }
   }, [location.pathname, t]);
 
@@ -700,7 +700,7 @@ function App() {
               title="Switch Language"
             >
               <Languages className="w-4 h-4" />
-              <span>{lang === 'en' ? 'ط¹ط±ط¨ظٹ' : 'EN'}</span>
+              <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
             </button>
 
             <button
@@ -761,7 +761,7 @@ function App() {
       </main>
 
       <footer className="border-t border-slate-800/60 py-6 text-center text-xs font-mono text-slate-500 relative z-10">
-        آ© {new Date().getFullYear()} {t.personalData.name}. ط¬ظ…ظٹط¹ ط§ظ„ط­ظ‚ظˆظ‚ ظ…ط­ظپظˆط¸ط©.
+        © {new Date().getFullYear()} {t.personalData.name}. جميع الحقوق محفوظة.
       </footer>
       <Kayo lang={lang} />
     </div>
