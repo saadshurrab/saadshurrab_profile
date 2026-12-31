@@ -2,7 +2,7 @@ export const content = {
   en: {
     nav: {
       about: "About",
-      story: "Story",
+      story: "Experience",
       certificates: "Certificates",
       projects: "Projects",
       skills: "Skills",
@@ -265,7 +265,7 @@ export const content = {
   ar: {
     nav: {
       about: "نبذة عني",
-      story: "قصتي",
+      story: "خبرتي",
       certificates: "الشهادات",
       projects: "المشاريع",
       skills: "المهارات",

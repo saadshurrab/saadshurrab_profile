@@ -1,37 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Code2, 
-  Database, 
-  Cpu, 
-  Terminal, 
-  Mail, 
-  Phone, 
-  MessageCircle,
-  MapPin, 
-  CheckCircle2, 
-  Github, 
-  Linkedin, 
-  Facebook,
-  Instagram,
-  Twitter,
-  Briefcase, 
-  Building2, 
-  GraduationCap, 
-  Award, 
-  Globe, 
-  Sparkles, 
-  Flame, 
-  BadgeCheck, 
-  Maximize2, 
-  X,
-  Languages,
-  Download,
-  Send,
-  ExternalLink,
-  Menu,
-  User
+import {
+  Code2, Database, Cpu, Terminal, Mail, Phone, MessageCircle, MapPin, CheckCircle2, Github, Linkedin, Facebook, Instagram, Twitter, Briefcase, Building2, GraduationCap, Award, Globe, Sparkles, Flame, BadgeCheck, Maximize2, X, Languages, Download, Send, ExternalLink, Menu, User, Sun, ArrowRight
 } from 'lucide-react';
 import { content } from './data';
 import Kayo from './Kayo';
@@ -51,39 +22,52 @@ function AboutPage({ t, lang }) {
 
   return (
     <motion.section variants={pageVariants} initial="initial" animate="animate" exit="exit" className="space-y-8 pt-2">
-      <div className="rounded-3xl bg-slate-900 border border-slate-800 shadow-sm overflow-hidden">
-        <div className="flex flex-col-reverse md:flex-row items-center gap-8 p-6 sm:p-10">
-          <div className="flex-1 space-y-5 text-center md:text-start">
-            <p className="text-sm font-semibold text-cyan-400">{p.title}</p>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight text-slate-100">{p.name}</h1>
-            <p className="text-base text-slate-300 max-w-xl leading-loose">{p.bio}</p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400">
-              <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-cyan-400" /> {p.location}</span>
-              <span className="flex items-center gap-1.5"><User className="w-4 h-4 text-cyan-400" /> {p.age}</span>
-            </div>
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
-              <Link to="/story" className="px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold hover:opacity-90 inline-flex items-center gap-2">
-                <Flame className="w-4 h-4" /> {p.readJourney}
-              </Link>
-              <a href={cvPath} download={cvFileName} className="px-6 py-3 rounded-xl border border-slate-700 text-slate-100 font-semibold hover:border-cyan-500 inline-flex items-center gap-2">
-                <Download className="w-4 h-4" /> {p.downloadCV}
-              </a>
+      <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center py-4">
+        <div className="order-2 lg:order-1 space-y-6 min-w-0">
+          <p className="inline-block px-4 py-2 rounded-full border border-sky-500/40 bg-slate-900 text-sm text-slate-100 glow-soft">✨ {p.title}</p>
+          <h1 className="text-4xl sm:text-[2.6rem] font-bold leading-tight text-slate-100">
+            {p.name.split(' ').slice(0, 2).join(' ')} <span className="text-cyan-400 glow-text">{p.name.split(' ').slice(2).join(' ')}</span>
+          </h1>
+          <p className="text-base leading-loose text-slate-300">{p.bio}</p>
+          <div className="flex flex-wrap gap-3 text-sm text-slate-400">
+            <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800"><MapPin className="w-4 h-4 text-cyan-400" />{p.location}</span>
+            <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800"><User className="w-4 h-4 text-cyan-400" />{p.age}</span>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/story" className="px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-300 to-cyan-500 text-slate-950 font-semibold glow-gold inline-flex items-center gap-2">
+              <Flame className="w-4 h-4" /> {p.readJourney}
+            </Link>
+            <a href={cvPath} download={cvFileName} className="px-7 py-3 rounded-xl bg-slate-900 border border-slate-600 text-slate-100 font-semibold glow-soft hover:border-sky-400 inline-flex items-center gap-2">
+              <Download className="w-4 h-4" /> {p.downloadCV}
+            </a>
+          </div>
+          <dl className="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+            {[
+              [p.cgpa, lang === 'ar' ? 'المعدل التراكمي' : 'Cumulative GPA', 'border-t-cyan-400 edge-gold'],
+              [t.certificatesData.items.length, lang === 'ar' ? 'الشهادات' : 'Certificates', 'border-t-sky-400 edge-blue'],
+              [t.projectsData.items.length, lang === 'ar' ? 'مشاريع تقنية' : 'Technical Projects', 'border-t-cyan-400 edge-gold'],
+            ].map(([value, label, edge]) => (
+              <div key={label} className={`flex flex-col-reverse justify-end p-3 sm:p-4 rounded-2xl bg-slate-900 border border-slate-800 border-t-2 ${edge}`}>
+                <dt className="text-xs sm:text-sm text-slate-400">{label}</dt>
+                <dd className="text-xl sm:text-3xl font-bold text-cyan-400">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="order-1 lg:order-2 relative w-full max-w-sm mx-auto">
+          <div className="p-0.5 rounded-[2rem] bg-gradient-to-br from-sky-400 via-slate-700 to-cyan-400 glow-frame">
+            <div className="p-2.5 rounded-[1.9rem] bg-slate-950">
+              <img src="/profile.jpg" alt={p.name} className="w-full aspect-[4/5] object-cover object-top rounded-3xl" />
             </div>
           </div>
-          <img src="/profile.jpg" alt={p.name} className="w-48 h-56 md:w-72 md:h-80 shrink-0 rounded-3xl object-cover object-top ring-8 ring-cyan-950" />
+          <span aria-hidden="true" className="hidden sm:block absolute -left-6 top-1/2 bottom-24 w-6 border-l border-t rounded-tl-xl border-sky-400/70"><i className="absolute -left-1 top-0 w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_12px_4px_rgba(56,189,248,0.8)]" /></span>
+          <span aria-hidden="true" className="hidden sm:block absolute -right-5 top-40 h-32 w-5 border-r border-b rounded-br-xl border-cyan-400/70"><i className="absolute -right-1 bottom-6 w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_12px_4px_rgba(246,190,90,0.8)]" /></span>
+          <pre aria-hidden="true" dir="ltr" className="hidden sm:block absolute top-12 -right-8 p-3 rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700 glow-soft text-[10px] leading-4 text-sky-400">{`def solve(task):\n    plan = analyze(task)\n    for step in plan:\n        build(step)\n    return "done"`}</pre>
+          <div dir="ltr" className="absolute bottom-8 -left-3 sm:-left-10 grid grid-cols-2 gap-2 p-3 rounded-xl glow-soft bg-slate-900/90 backdrop-blur border border-slate-700 text-xs text-slate-200">
+            {['React', 'Python', 'Linux', 'DevOps'].map(tag => <span key={tag} className="px-3 py-1 rounded-full bg-slate-800 text-center">{tag}</span>)}
+          </div>
         </div>
-        <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-slate-800 divide-y sm:divide-y-0 sm:divide-x rtl:divide-x-reverse divide-slate-800 text-center">
-          {[
-            [p.cgpa, lang === 'ar' ? 'المعدل التراكمي' : 'Cumulative GPA'],
-            [t.certificatesData.items.length, lang === 'ar' ? 'شهادات تدريبية' : 'Certificates'],
-            [t.projectsData.items.length, lang === 'ar' ? 'مشاريع تقنية' : 'Technical projects'],
-          ].map(([v, label]) => (
-            <div key={label} className="p-5 flex flex-col-reverse gap-1">
-              <dt className="text-sm text-slate-400">{label}</dt>
-              <dd className="text-2xl font-bold text-cyan-400">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       {/* Education */}
@@ -631,7 +615,7 @@ function App() {
   ];
 
   return (
-    <div className={`min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between overflow-x-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className={`min-h-screen text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between overflow-x-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
@@ -639,20 +623,20 @@ function App() {
           
           {/* Prominent Corner Logo & Brand Name */}
           <Link to="/" className="flex items-center gap-3 font-mono group py-1 shrink-0">
-            <div className="relative flex items-center justify-center p-1 rounded-xl bg-[#17140f]">
+            <div className="relative flex items-center justify-center">
               <img 
-                src="/logo.png" 
+                src="/logo-glow.svg" 
                 alt="Logo" 
                 className="w-9 h-9 sm:w-11 sm:h-11 object-contain group-hover:scale-105 transition-transform duration-300" 
               />
             </div>
             <span className="text-lg sm:text-xl font-bold text-slate-100 transition-all duration-300">
-              Saad Shurrab<span className="text-blue-500 font-extrabold">.dev</span>
+              Saad Shurrab<span className="ms-2 align-middle text-xs px-2 py-1 rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-500">.dev</span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-2 overflow-hidden">
-            <nav className="hidden md:flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-2">
+          <div className="flex items-center gap-2">
+            <nav className="hidden md:flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium py-2">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -660,14 +644,14 @@ function App() {
                     key={link.path}
                     to={link.path}
                     className={`relative px-2.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                      isActive ? 'text-cyan-400 font-semibold' : 'text-slate-400 hover:text-cyan-300'
+                      isActive ? 'text-cyan-400 font-semibold' : 'text-slate-300 hover:text-cyan-400'
                     }`}
                   >
                     {link.name}
                     {isActive && (
                       <motion.div 
                         layoutId="activeTab"
-                        className="absolute inset-0 bg-cyan-950/60 border border-cyan-800/50 rounded-md -z-10"
+                        className="absolute inset-x-0 -bottom-2 h-0.5 bg-cyan-500"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -684,7 +668,7 @@ function App() {
               className="p-2 rounded-md border border-slate-800 text-sm leading-none shrink-0"
               aria-label={lang === 'ar' ? 'تبديل المظهر' : 'Toggle theme'}
             >
-              ◐
+              <Sun className="w-4 h-4" />
             </button>
 
             <button
@@ -695,6 +679,10 @@ function App() {
               <Languages className="w-4 h-4" />
               <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
             </button>
+
+            <Link to="/contact" className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-500 text-cyan-400 text-sm font-semibold glow-soft !shadow-[0_0_20px_rgba(246,190,90,0.55)] hover:bg-cyan-500 hover:text-slate-950 transition-colors shrink-0">
+              {lang === 'ar' ? 'وظّفني' : 'Hire Me'} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
 
             <button
               onClick={() => setMenuOpen((prev) => !prev)}
