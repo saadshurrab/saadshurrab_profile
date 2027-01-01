@@ -48,6 +48,13 @@ export const content = {
           description: "Actively seeking a new role in customer-facing operations, administration, or technical support — ready to bring hands-on field experience, adaptable communication, and a disciplined work ethic to a new team."
         },
         {
+          role: "Waiter & Catering Service Staff",
+          company: "Al-Rimal Restaurant & Kitchen",
+          period: "Present – temporary, on-demand",
+          current: true,
+          description: "Part of the waiting and service team that prepares, organizes and serves catered events and banquets. Temporary on-demand work, called in roughly every 10 days."
+        },
+        {
           role: "Office Assistant & Logistics Representative",
           company: "Pure Vision Optical Supplies Co.",
           period: "December 2025 – September 2026",
@@ -309,6 +316,13 @@ export const content = {
           period: "الآن",
           current: true,
           description: "أبحث فعليًا عن فرصة عمل جديدة في مجالات خدمة العملاء، الإدارة، أو الدعم التقني، وجاهز للانضمام فورًا مستثمرًا خبرتي الميدانية العملية ومهارات التواصل والانضباط بالعمل."
+        },
+        {
+          role: "جرسون وخدمة ضيافة (سيرفس)",
+          company: "مطعم ومطبخ الرمال",
+          period: "حالياً – عمل مؤقت حسب الطلب",
+          current: true,
+          description: "العمل ضمن نظام الجرسون والسيرفس لإدارة وتجهيز العزائم وتقديم الخدمة للضيوف. عمل مؤقت حسب الطلب، بمعدل استدعاء كل 10 أيام تقريباً."
         },
         {
           role: "مساعد إداري ولوجستي ومندوب توصيل",

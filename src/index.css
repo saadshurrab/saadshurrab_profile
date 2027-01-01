@@ -6,7 +6,9 @@
 :root.dark { --s50:255 255 255; --s100:241 245 251; --s200:220 227 239; --s300:194 203 220; --s400:154 166 189; --s500:122 135 160; --s600:82 97 128; --s700:51 66 95; --s800:34 48 74; --s900:15 26 45; --s950:7 16 31; --c50:255 248 232; --c100:253 236 196; --c200:251 220 155; --c300:249 209 131; --c400:246 198 106; --c500:238 180 78; --c600:213 154 53; --c700:154 112 48; --c800:94 71 36; --c900:56 44 25; --c950:36 29 18; color-scheme: dark; }
 html { scroll-behavior: smooth; }
 body { @apply bg-slate-950 text-slate-200 font-sans antialiased; }
-[dir='rtl'] * { letter-spacing: 0 !important; }
+/* العربية: اتجاه النص فقط، وأماكن العناصر ثابتة */
+.ar * { letter-spacing: 0 !important; }
+.ar :is(h1, h2, h3, h4, p, li, dt, dd, input, textarea) { direction: rtl; }
 :focus-visible { outline: 2px solid rgb(var(--c500)); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

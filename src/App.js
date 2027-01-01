@@ -615,7 +615,7 @@ function App() {
   ];
 
   return (
-    <div className={`min-h-screen text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between overflow-x-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className={`min-h-screen text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between overflow-x-hidden ${lang === 'ar' ? 'ar' : ''}`} dir="ltr">
       <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
@@ -673,7 +673,7 @@ function App() {
 
             <button
               onClick={toggleLanguage}
-              className="px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700/60 text-cyan-400 hover:bg-slate-800 hover:border-cyan-500/50 transition-colors text-xs font-mono flex items-center gap-1.5 shrink-0"
+              className="w-24 justify-center px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700/60 text-cyan-400 hover:bg-slate-800 hover:border-cyan-500/50 transition-colors text-xs font-mono flex items-center gap-1.5 shrink-0"
               title="Switch Language"
             >
               <Languages className="w-4 h-4" />
@@ -681,7 +681,7 @@ function App() {
             </button>
 
             <Link to="/contact" className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-500 text-cyan-400 text-sm font-semibold glow-soft !shadow-[0_0_20px_rgba(246,190,90,0.55)] hover:bg-cyan-500 hover:text-slate-950 transition-colors shrink-0">
-              {lang === 'ar' ? 'وظّفني' : 'Hire Me'} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              <span className="w-16 text-center">{lang === 'ar' ? 'وظّفني' : 'Hire Me'}</span> <ArrowRight className="w-4 h-4" />
             </Link>
 
             <button
